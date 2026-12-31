@@ -5,7 +5,10 @@ chcp 1252
 
 cd /d "C:\Program Files (x86)\DirectSmile\DirectSmile Installation Service\Client"
 
-SET "DIRECTSMILE_AZURE_CDN=http://directsmile.blob.core.windows.net/installer"
+powershell -NoProfile -File "%~dp0Validate-DeploymentInputs.ps1" -Names FQDN,DSMG_INSTALLDIR,LOGLEVEL,LOGPATH,DSMG_INSTALLER_FILE_PATH,MSILOG,ALLUSERS,CLIENTUILEVEL,DEBUG_RUN,DEPLOY_VERSION -InstallerVariable DSMG_INSTALLER_FILE_PATH
+IF ERRORLEVEL 1 EXIT /B 1
+
+SET "DIRECTSMILE_AZURE_CDN=https://directsmile.blob.core.windows.net/installer"
 
 IF "%DEPLOY_VERSION%" == "DSMG_LATEST_RELEASE" (
 	ECHO +------------------------------------------------------------------------------------+
